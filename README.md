@@ -2,6 +2,14 @@
 
 Tag passages inside your PDFs while you read, see them as colored highlights, and browse everything you've tagged from one sidebar.
 
+![Tagged passages highlighted in a PDF, with the tag browser on the right](images/overview.png)
+
+## Screenshots
+
+| Select text, click **Tag** | Add tags and an optional note |
+| --- | --- |
+| ![The Tag button appears next to selected PDF text](images/select-and-tag.png) | ![The tag dialog with the quoted passage, tags and a note](images/tag-dialog.png) |
+
 ## Features
 
 - **Tag passages**: select text in a PDF and click the **Tag** button that pops up. Add tags and an optional note.
@@ -30,7 +38,7 @@ Tag passages inside your PDFs while you read, see them as colored highlights, an
 
 ## Installation
 
-1. Download `main.js`, `manifest.json` and `styles.css`.
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/Sumi1124/obsidian-pdf-tagger/releases/latest).
 2. Put them in `<your vault>/.obsidian/plugins/pdf-tagger/`.
 3. Reload Obsidian and enable **PDF Tagger** in Settings → Community plugins.
 

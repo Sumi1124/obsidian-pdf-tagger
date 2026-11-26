@@ -242,7 +242,7 @@ class SettingsTab extends PluginSettingTab {
       .addToggle((t) => t.setValue(d.autoUpdateExports).onChange(async (v) => { d.autoUpdateExports = v; await save(); }));
     const tags = [...this.plugin.allTags().keys()].sort();
     if (tags.length) {
-      c.createEl('h3', { text: 'Tag colors' });
+      new Setting(c).setName('Tag colors').setHeading();
       for (const t of tags) {
         new Setting(c).setName('#' + t)
           .addColorPicker((cp) => cp.setValue(this.plugin.colorOf(t)).onChange(async (v) => { d.tagColors[t] = v; await save(); }))
@@ -281,6 +281,7 @@ module.exports = class PdfTagger extends Plugin {
     this.registerEvent(this.app.workspace.on('active-leaf-change', hookViews));
     this.app.workspace.onLayoutReady(async () => { hookViews(); if (this.data.autoCompanion) await this.syncAllCompanions(); });
     this.registerEvent(this.app.workspace.on('file-open', () => this.renderBars()));
+    this.registerEvent(this.app.workspace.on('resize', () => { document.querySelectorAll('[data-pdft-sig]').forEach((e) => delete e.dataset.pdftSig); this.scheduleAllHighlights(); }));
     this.registerEvent(this.app.vault.on('create', () => setTimeout(() => this.renderExplorerBadges(), 200)));
 
     this.registerEvent(this.app.vault.on('rename', async (f, old) => {
@@ -398,13 +399,13 @@ module.exports = class PdfTagger extends Plugin {
     const file = view.file;
     if (!file) return;
     const passages = this.data.showHighlights ? this.data.passages.filter((p) => p.path === file.path) : [];
-    let repaired = false;
+    let repaired = false, retry = false;
     for (const page of view.containerEl.querySelectorAll('.page')) {
       const num = Number(page.getAttribute('data-page-number'));
       const layer = page.querySelector('.textLayer');
       const nodes = layer ? layerNodes(layer) : [];
       const mine = passages.filter((p) => p.page === num);
-      const sig = `${file.path}|${this.version}|${nodes.length}|${page.clientWidth}x${page.clientHeight}`;
+      const sig = `${file.path}|${this.version}|${nodes.length}`;
       const existing = page.querySelector(':scope > .pdft-hl-layer');
       if (page.dataset.pdftSig === sig && (existing || !mine.length || !nodes.length)) continue;
       page.dataset.pdftSig = sig;
@@ -413,6 +414,10 @@ module.exports = class PdfTagger extends Plugin {
       const hl = page.createDiv('pdft-hl-layer');
       const base = page.getBoundingClientRect();
       const ox = base.left + page.clientLeft, oy = base.top + page.clientTop;
+      const pw = page.clientWidth, ph = page.clientHeight;
+      // percentages keep highlights in place when the page is zoomed or resized
+      const pct = (v, total) => (total ? (v / total) * 100 : 0) + '%';
+      let missing = false;
       const badgeRows = new Map();
       for (const p of mine) {
         if (!p.selection) { p.selection = findInLayer(nodes, p.text); if (!p.selection) continue; repaired = true; }
@@ -428,20 +433,22 @@ module.exports = class PdfTagger extends Plugin {
           const key = [rc.left, rc.top, rc.width, rc.height].map(Math.round).join(',');
           if (seen.has(key)) continue; seen.add(key);
           const d = hl.createDiv('pdft-hl');
-          Object.assign(d.style, { left: rc.left - ox + 'px', top: rc.top - oy + 'px', width: rc.width + 'px', height: rc.height + 'px', background: color });
+          Object.assign(d.style, { left: pct(rc.left - ox, pw), top: pct(rc.top - oy, ph), width: pct(rc.width, pw), height: pct(rc.height, ph), background: color });
           if (!first || rc.top < first.top) first = rc;
         }
-        if (!first) continue;
+        if (!first) { missing = true; continue; }
         // clickable marker in the left margin, stacked if several passages start on the same line
         const rowKey = Math.round((first.top - oy) / 8);
         const slot = badgeRows.get(rowKey) || 0; badgeRows.set(rowKey, slot + 1);
         const b = hl.createDiv('pdft-badge');
-        Object.assign(b.style, { left: 4 + slot * 14 + 'px', top: first.top - oy + 'px', background: color });
+        Object.assign(b.style, { left: 4 + slot * 14 + 'px', top: pct(first.top - oy, ph), background: color });
         b.setAttribute('aria-label', p.tags.map((t) => '#' + t).join(' ') + (p.note ? `\n${p.note}` : ''));
         b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); this.passageMenu(p).showAtMouseEvent(e); });
       }
+      if (missing || !pw) { delete page.dataset.pdftSig; retry = true; }
     }
     if (repaired) this.saveData(this.data);
+    if (retry && view.__pdftSchedule) setTimeout(() => view.__pdftSchedule(), 400);
   }
 
   /* --- floating Tag button --- */
