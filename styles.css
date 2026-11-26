@@ -1,0 +1,46 @@
+/* chips */
+.pdft-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+.pdft-chips-small{margin:4px 0 0;gap:4px}
+.pdft-chip{display:inline-flex;align-items:center;gap:5px;background:var(--background-modifier-hover);border-radius:12px;padding:2px 9px;font-size:var(--font-ui-small);cursor:pointer;border:1px solid transparent}
+.pdft-chips-small .pdft-chip{font-size:var(--font-ui-smaller);padding:0 7px;cursor:default}
+.pdft-chip:hover{border-color:var(--pdft-color)}
+.pdft-chip.is-active{background:color-mix(in srgb,var(--pdft-color) 35%,transparent);border-color:var(--pdft-color)}
+.pdft-dot{width:8px;height:8px;border-radius:50%;background:var(--pdft-color);flex:none}
+.pdft-n{opacity:.6;font-size:.9em}
+.pdft-x{opacity:.7}
+/* inputs & modal */
+.pdft-input{width:100%}
+.pdft-note-input{width:100%;resize:vertical}
+.pdft-modal-quote{margin:0 0 8px;padding:6px 10px;border-left:3px solid var(--interactive-accent);color:var(--text-muted);max-height:9em;overflow:auto}
+.pdft-sugg-title{font-size:var(--font-ui-smaller);color:var(--text-muted);margin-top:10px}
+.pdft-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+/* sidebar */
+.pdft-view{padding:8px}
+.pdft-modes{display:flex;gap:6px;margin-bottom:8px}
+.pdft-opts{display:flex;justify-content:space-between;align-items:center;margin:6px 0;font-size:var(--font-ui-small)}
+.pdft-count{font-size:var(--font-ui-smaller);color:var(--text-muted);margin:2px 0 4px}
+.pdft-group{font-weight:600;font-size:var(--font-ui-small);margin:12px 0 4px;color:var(--text-normal)}
+.pdft-item{padding:6px 8px;border-radius:6px;cursor:pointer;display:flex;flex-direction:column;gap:2px;margin-bottom:2px}
+.pdft-item:hover{background:var(--background-modifier-hover)}
+.pdft-item-name{font-size:var(--font-ui-small)}
+.pdft-quote{font-size:var(--font-ui-small);border-left:3px solid var(--pdft-color,var(--interactive-accent));padding-left:8px}
+.pdft-note{font-size:var(--font-ui-smaller);color:var(--text-muted);font-style:italic;padding-left:11px}
+.pdft-muted{color:var(--text-muted);font-size:var(--font-ui-smaller)}
+.pdft-empty{color:var(--text-muted);padding:8px;font-size:var(--font-ui-small)}
+/* highlights drawn over PDF pages */
+.pdft-hl-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
+.pdft-hl{position:absolute;opacity:.35;mix-blend-mode:multiply;border-radius:2px}
+.theme-dark .pdft-hl{mix-blend-mode:normal;opacity:.3}
+.pdft-badge{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:auto;cursor:pointer;box-shadow:0 0 0 2px var(--background-primary);transform:translateY(2px)}
+.pdft-badge:hover{transform:translateY(2px) scale(1.4)}
+/* floating button */
+.pdft-fab{position:fixed;z-index:var(--layer-popover);display:flex;gap:6px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.pdft-fab-btn{display:inline-flex;align-items:center;gap:4px;font-size:var(--font-ui-small);padding:4px 10px;height:auto}
+.pdft-fab-btn svg{width:14px;height:14px}
+/* tag chips in the PDF header */
+.pdft-bar{display:inline-flex;gap:4px;align-items:center;margin-left:10px;flex-wrap:nowrap;overflow:hidden;vertical-align:middle}
+.pdft-bar .pdft-chip{font-size:var(--font-ui-smaller);padding:1px 8px}
+.pdft-add{color:var(--text-muted);background:transparent;border:1px dashed var(--background-modifier-border)}
+.pdft-add:hover{color:var(--text-normal)}
+/* tags beside PDF names in the file explorer */
+.pdft-fe-badge{margin-left:6px;font-size:var(--font-ui-smaller);color:var(--text-accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}

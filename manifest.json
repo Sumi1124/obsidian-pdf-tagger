@@ -1,0 +1,10 @@
+{
+  "id": "pdf-tagger",
+  "name": "PDF Tagger",
+  "version": "1.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Tag passages inside PDFs with colored highlights, notes, and a tag browser.",
+  "author": "Sumi1124",
+  "authorUrl": "https://github.com/Sumi1124",
+  "isDesktopOnly": false
+}
